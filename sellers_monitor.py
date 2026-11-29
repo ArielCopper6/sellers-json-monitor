@@ -113,7 +113,13 @@ def fetch_sellers(domain):
         raw = resp.read()
         if resp.headers.get("Content-Encoding") == "gzip":
             raw = gzip.decompress(raw)
-    data = json.loads(raw.decode("utf-8-sig"))
+    text = raw.decode("utf-8-sig", errors="replace")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        # say what came back instead of the file (empty page, block page, ...)
+        snippet = " ".join(text.split())[:120] or "an empty page"
+        raise ValueError(f"the site sent back something that isn't a sellers.json file: {snippet!r}") from None
     if not isinstance(data.get("sellers"), list):
         raise ValueError("response has no 'sellers' array")
     return data
