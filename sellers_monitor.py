@@ -29,6 +29,7 @@ import re
 import smtplib
 import ssl
 import sys
+import time
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
@@ -106,7 +107,18 @@ def remove_domain(domain):
 
 # ---------- fetch ----------
 
-def fetch_sellers(domain):
+def fetch_sellers(domain, tries=3):
+    """Download a sellers.json, trying again if the site has a bad moment."""
+    for attempt in range(1, tries + 1):
+        try:
+            return _fetch_sellers_once(domain)
+        except Exception as e:
+            if attempt == tries or "404" in str(e):
+                raise
+            time.sleep(15 * attempt)
+
+
+def _fetch_sellers_once(domain):
     url = f"https://{domain}/sellers.json"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=60, context=ssl_context()) as resp:
