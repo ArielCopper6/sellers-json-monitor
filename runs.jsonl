@@ -762,3 +762,4 @@
 {"date": "2026-12-02", "exchange": "copper6.com", "since": "2026-12-01", "sellers": 780, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
 {"date": "2026-12-02", "exchange": "carliba.io", "since": "2026-12-01", "sellers": 206, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
 {"date": "2026-12-02", "exchange": "freewheel.com", "since": "2026-12-01", "sellers": 1884, "new": 0, "removed": 0, "changed": 1, "baseline": false, "error": null}
+{"date": "2026-12-03", "exchange": "ex.co", "since": null, "sellers": 564, "new": 0, "removed": 0, "changed": 0, "baseline": true, "error": null}
