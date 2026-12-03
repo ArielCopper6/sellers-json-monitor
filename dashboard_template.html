@@ -82,6 +82,15 @@ tr.clickable { cursor: pointer; }
 tr.clickable:hover td { background: var(--accent-soft); }
 tr.selected td { background: var(--accent-soft); }
 tr.group td { background: var(--group-bg); font-weight: 600; }
+.alerts { border-left: 4px solid var(--critical); }
+.alerts.quiet { border-left-color: var(--good); }
+.alerts h2 { display: flex; align-items: center; gap: 8px; }
+.alert-icon { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; align-items: center; justify-content: center;
+  background: var(--critical); color: #fff; font-size: 13px; font-weight: 700; flex: none; }
+.alerts.quiet .alert-icon { background: var(--good); }
+tr.alert-row td { background: color-mix(in srgb, var(--critical) 9%, transparent); }
+.alert-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  color: var(--critical); border: 1px solid var(--critical); white-space: nowrap; }
 tr.group .counts { font-weight: 400; color: var(--text-secondary); margin-left: 10px; }
 .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .err { color: var(--critical); font-weight: 600; }
@@ -185,6 +194,8 @@ dialog .row { justify-content: flex-end; gap: 8px; }
     </div>
     <div class="sub" style="margin-top:8px">Days are in UTC. Each night just after midnight UTC, the check closes the day, so “Yesterday” is the full UTC day.</div>
   </section>
+
+  <section class="card alerts" id="alerts" hidden></section>
 
   <div class="tiles" id="tiles"></div>
 
@@ -422,9 +433,45 @@ dialog .row { justify-content: flex-end; gap: 8px; }
     $("generated").textContent = gen ? "Updated " + (isNaN(gen) ? DATA.generated
       : gen.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })) : "";
     $("subtitle").textContent = D.watched.length
-      ? `Watching ${D.watched.length} partner${D.watched.length > 1 ? "s" : ""}` + (canManage ? " · checked automatically every morning" : "")
+      ? `Watching ${D.watched.length} partner${D.watched.length > 1 ? "s" : ""}` + (canManage ? " · checked automatically every night (UTC)" : "")
       : "No partners yet. Add one below.";
-    renderTiles(D); renderPartners(D); renderChart(D); renderChanges(D);
+    renderAlerts(D); renderTiles(D); renderPartners(D); renderChart(D); renderChanges(D);
+  }
+
+  // ---------- alerts: a partner added, removed or changed one of the watched domains ----------
+  const WATCH = (DATA.watch || []).map(d => d.toLowerCase());
+  const cleanDomain = v => String(v ?? "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+  const watchedDomain = v => { const d = cleanDomain(v); return d && WATCH.some(w => d === w || d.endsWith("." + w)); };
+  // also catches a seller whose domain changed to or from a watched one
+  const isAlert = c => {
+    if (!WATCH.length) return false;
+    if (watchedDomain(c.seller_domain)) return true;
+    const m = c.change === "changed" && (c.detail || "").match(/domain: '([^']*)' → '([^']*)'/);
+    return !!m && (watchedDomain(m[1]) || watchedDomain(m[2]));
+  };
+  const watchText = () => WATCH.length === 2 ? WATCH.join(" or ") : WATCH.join(", ");
+
+  function renderAlerts(D) {
+    const box = $("alerts");
+    box.hidden = !WATCH.length;
+    if (!WATCH.length) return;
+    const hits = D.rangeChanges.filter(isAlert)
+      .sort((a, b) => b.date.localeCompare(a.date) || a.exchange.localeCompare(b.exchange));
+    box.classList.toggle("quiet", !hits.length);
+    if (!hits.length) {
+      const last = DATA.changes.filter(isAlert).sort((a, b) => b.date.localeCompare(a.date))[0];
+      box.innerHTML = `<h2><span class="alert-icon" aria-hidden="true">✓</span>Alerts: none</h2>
+        <div class="sub">No partner added, removed or changed ${esc(watchText())} in ${esc(rangeText())}.` +
+        (last ? ` Last alert: ${fmtDate(last.date)}, ${esc(last.exchange)} (${KIND[last.change].label.toLowerCase()}).` : "") + `</div>`;
+      return;
+    }
+    box.innerHTML = `<h2><span class="alert-icon" aria-hidden="true">!</span>${fmt(hits.length)} alert${hits.length > 1 ? "s" : ""}</h2>
+      <div class="sub" style="margin-bottom:10px">A partner added, removed or changed ${esc(watchText())} in ${esc(rangeText())}.</div>
+      <div class="table-wrap"><table>
+      <tr><th>Date found</th><th>Partner</th><th>Change</th><th>Seller ID</th><th>Name</th><th>Seller domain</th><th>Seller type</th><th>What changed</th></tr>` +
+      hits.map(c => `<tr><td style="white-space:nowrap">${fmtDate(c.date)}</td><td>${esc(c.exchange)}</td><td>${badge(c.change)}</td>
+        <td>${esc(c.seller_id)}</td><td>${esc(c.name)}</td><td>${esc(c.seller_domain)}</td><td>${esc(c.seller_type)}</td>
+        <td class="muted">${esc(c.detail)}</td></tr>`).join("") + `</table></div>`;
   }
 
   function renderTiles(D) {
@@ -602,7 +649,7 @@ dialog .row { justify-content: flex-end; gap: 8px; }
         html += `<tr class="group"><td colspan="7">${esc(cur)}<span class="counts">${KINDS.map(k => `${fmt(g.filter(r => r.change === k.key).length)} ${k.label.toLowerCase()}`).join(" · ")}</span></td></tr>`;
       }
       if (++n > 3000) { html += `<tr><td colspan="7" class="empty">Showing the first 3,000. Narrow the filters or Download CSV to see all.</td></tr>`; break; }
-      html += `<tr><td style="white-space:nowrap">${fmtDate(c.date)}</td><td>${badge(c.change)}</td><td>${esc(c.seller_id)}</td>
+      html += `<tr${isAlert(c) ? ' class="alert-row"' : ""}><td style="white-space:nowrap">${fmtDate(c.date)}</td><td>${badge(c.change)}${isAlert(c) ? '<span class="alert-tag">⚠ Alert</span>' : ""}</td><td>${esc(c.seller_id)}</td>
         <td>${esc(c.name)}</td><td>${esc(c.seller_domain)}</td><td>${esc(c.seller_type)}</td><td class="muted">${esc(c.detail)}</td></tr>`;
     }
     $("changes").innerHTML = html;

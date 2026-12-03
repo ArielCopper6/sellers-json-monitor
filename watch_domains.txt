@@ -1,0 +1,4 @@
+# Alert domains: the dashboard shows an alert whenever any partner adds, removes or
+# changes a seller with one of these domains. One per line.
+copper6.com
+carliba.io

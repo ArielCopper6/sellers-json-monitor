@@ -284,8 +284,16 @@ def read_jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def load_watch_domains():
+    p = BASE / "watch_domains.txt"
+    if not p.exists():
+        return []
+    return [d for d in (normalize_domain(l) for l in p.read_text().splitlines()
+                        if l.strip() and not l.strip().startswith("#")) if d]
+
+
 def dashboard_data():
-    return {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "domains": load_domains(),
+    return {"watch": load_watch_domains(), "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "domains": load_domains(),
             "runs": read_jsonl(RUNS_LOG), "changes": read_jsonl(CHANGES_LOG),
             # set on GitHub: lets the web page link to "add partner" / "check now"
             "repo": os.environ.get("GITHUB_REPOSITORY")}
