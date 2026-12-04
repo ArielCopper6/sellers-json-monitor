@@ -815,3 +815,4 @@
 {"date": "2026-12-03", "exchange": "ex.co", "since": "2026-12-03", "sellers": 564, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
 {"date": "2026-12-03", "exchange": "connatix.com", "since": "2026-12-03", "sellers": 1303, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
 {"date": "2026-12-03", "exchange": "primis.tech", "since": "2026-12-03", "sellers": 263, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-04", "exchange": "minute-ly.com", "since": null, "sellers": 169, "new": 0, "removed": 0, "changed": 0, "baseline": true, "error": null}
