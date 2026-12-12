@@ -998,3 +998,29 @@
 {"date": "2026-12-10", "exchange": "connatix.com", "since": "2026-12-09", "sellers": 1304, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
 {"date": "2026-12-10", "exchange": "primis.tech", "since": "2026-12-09", "sellers": 265, "new": 0, "removed": 0, "changed": 1, "baseline": false, "error": null}
 {"date": "2026-12-10", "exchange": "minute-ly.com", "since": "2026-12-09", "sellers": 169, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "rubiconproject.com", "since": "2026-12-10", "sellers": 3376, "new": 3, "removed": 6, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "pubmatic.com", "since": "2026-12-10", "sellers": 6573, "new": 1, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "lijit.com", "since": "2026-12-10", "sellers": 7365, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "playdigo.com", "since": "2026-12-10", "sellers": 131, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "openx.com", "since": "2026-12-10", "sellers": 8304, "new": 4, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "adipolo.com", "since": "2026-12-10", "sellers": 852, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "themediagrid.com", "since": "2026-12-10", "sellers": 1699, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "apester.com", "since": "2026-12-10", "sellers": 406, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "tredio.io", "since": "2026-12-10", "sellers": 60, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "triplelift.com", "since": "2026-12-10", "sellers": 8046, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "programmaticx.ai", "since": "2026-12-10", "sellers": 197, "new": 1, "removed": 0, "changed": 1, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "selectmedia.asia", "since": "2026-12-10", "sellers": 89, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "app-stock.com", "since": "2026-12-10", "sellers": 60, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "media.net", "since": "2026-12-10", "sellers": 2285, "new": 3, "removed": 1, "changed": 1, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "video.unrulymedia.com", "since": "2026-12-10", "sellers": 1620, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "xandr.com", "since": "2026-12-10", "sellers": 1195, "new": 2, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "consumable.com", "since": "2026-12-10", "sellers": 154, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "inmobi.com", "since": "2026-12-10", "sellers": 3262, "new": 3, "removed": 1, "changed": 2, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "richaudience.com", "since": "2026-12-10", "sellers": 1440, "new": 1, "removed": 0, "changed": 4, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "copper6.com", "since": null, "sellers": null, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": "URLError: <urlopen error timed out>"}
+{"date": "2026-12-11", "exchange": "carliba.io", "since": null, "sellers": null, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": "URLError: <urlopen error timed out>"}
+{"date": "2026-12-11", "exchange": "freewheel.com", "since": "2026-12-10", "sellers": 1885, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "ex.co", "since": "2026-12-10", "sellers": 566, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "connatix.com", "since": "2026-12-10", "sellers": 1304, "new": 1, "removed": 1, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "primis.tech", "since": "2026-12-10", "sellers": 265, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
+{"date": "2026-12-11", "exchange": "minute-ly.com", "since": "2026-12-10", "sellers": 169, "new": 0, "removed": 0, "changed": 0, "baseline": false, "error": null}
