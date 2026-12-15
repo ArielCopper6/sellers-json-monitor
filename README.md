@@ -5,8 +5,8 @@
 Every night just after midnight UTC (about 02:05 Israel time in winter) GitHub checks
 `https://<partner>/sellers.json` for every partner in `domains.txt`, compares it with the
 previous check, and records which sellers are **new**, **removed** or **changed**.
-All days are UTC days: the nightly check files its changes under the UTC day that just ended,
-so "Yesterday" on the dashboard is the full UTC day.
+All days are UTC days. The first check of each day files its changes under the day before
+("Yesterday" on the dashboard), even if GitHub starts it late. Later checks count as today.
 It runs on GitHub, so your Mac can be off.
 
 ## Using the dashboard

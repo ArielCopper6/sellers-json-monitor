@@ -259,11 +259,25 @@ def previous_date(domain, run_date):
     return max(dates) if dates else None
 
 
-def append_logs(results, run_date):
+def filing_date(domain, runs, today):
+    """The UTC day a check's changes are filed under.
+
+    A partner's first good check of the day covers what happened since the check before it,
+    so it belongs to the day that just ended, however late it runs. Later checks the same
+    day (and the day a partner is added) belong to today."""
+    checked_today = any(r.get("exchange") == domain and not r.get("error") and
+                        (r["date"] == today or str(r.get("checked_at", "")).startswith(today)) for r in runs)
+    if checked_today or not (STATE / f"{domain}.json").exists():
+        return today
+    return (dt.date.fromisoformat(today) - dt.timedelta(days=1)).isoformat()
+
+
+def append_logs(results):
+    checked_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     with CHANGES_LOG.open("a") as ch, RUNS_LOG.open("a") as runs:
         for r in results:
             runs.write(json.dumps({
-                "date": run_date, "exchange": r["domain"], "since": r.get("since"),
+                "date": r["date"], "checked_at": checked_at, "exchange": r["domain"], "since": r.get("since"),
                 "sellers": r.get("count"), "new": len(r.get("added", [])),
                 "removed": len(r.get("removed", [])), "changed": len(r.get("changed", [])),
                 "baseline": bool(r.get("baseline")), "error": r.get("error")}, ensure_ascii=False) + "\n")
@@ -273,7 +287,7 @@ def append_logs(results, run_date):
                      for c in r.get("changed", [])])
             for kind, s, detail in rows:
                 ch.write(json.dumps({
-                    "date": run_date, "exchange": r["domain"], "since": r.get("since"), "change": kind,
+                    "date": r["date"], "exchange": r["domain"], "since": r.get("since"), "change": kind,
                     "seller_id": s["seller_id"], "name": s.get("name"), "seller_domain": s.get("domain"),
                     "seller_type": s.get("seller_type"), "detail": detail}, ensure_ascii=False) + "\n")
 
@@ -339,20 +353,23 @@ def send_email(subject, html_body, text_body):
 
 # ---------- check ----------
 
-def check_domains(domains, run_date, save=True):
-    """Fetch and diff each domain. With save=True, also update snapshots, history and logs."""
+def check_domains(domains, run_date=None, save=True):
+    """Fetch and diff each domain. With save=True, also update snapshots, history and logs.
+    Without run_date, each partner's changes are filed by filing_date()."""
+    runs, today = read_jsonl(RUNS_LOG), utc_today()
     for d in (STATE, HISTORY, REPORTS):
         d.mkdir(exist_ok=True)
     results = []
     for domain in domains:
-        res = {"domain": domain}
+        day = run_date or filing_date(domain, runs, today)
+        res = {"domain": domain, "date": day}
         try:
             data = fetch_sellers(domain)
             new = index_sellers(data)
             res["count"] = len(new)
             snap = STATE / f"{domain}.json"
             if snap.exists():
-                res["since"] = previous_date(domain, run_date)
+                res["since"] = previous_date(domain, day)
                 old = json.loads(snap.read_text())
                 res["added"], res["removed"], res["changed"] = diff(old, new)
             else:
@@ -361,7 +378,7 @@ def check_domains(domains, run_date, save=True):
                 snap.write_text(json.dumps(new, ensure_ascii=False))
                 hdir = HISTORY / domain
                 hdir.mkdir(exist_ok=True)
-                (hdir / f"{run_date}.json").write_text(json.dumps(data, ensure_ascii=False))
+                (hdir / f"{day}.json").write_text(json.dumps(data, ensure_ascii=False))
         except Exception as e:  # keep going with other domains
             res["error"] = f"{type(e).__name__}: {e}"
         print(f"{domain}: " + (res.get("error") or
@@ -370,7 +387,7 @@ def check_domains(domains, run_date, save=True):
               file=sys.stderr)
         results.append(res)
     if save:
-        append_logs(results, run_date)
+        append_logs(results)
         build_dashboard()
     return results
 
@@ -415,7 +432,7 @@ def main():
     ap.add_argument("--add", metavar="DOMAIN", help="add a partner and save its first list")
     ap.add_argument("--remove", metavar="DOMAIN", help="stop watching a partner")
     ap.add_argument("--domains", default=str(BASE / "domains.txt"))
-    ap.add_argument("--date", help="UTC day to file the changes under (default: today, UTC)")
+    ap.add_argument("--date", help="UTC day to file the changes under (default: worked out per partner)")
     args = ap.parse_args()
     if args.add or args.remove:
         return manage_partner(args.add, args.remove)
@@ -426,7 +443,7 @@ def main():
 
     load_env(BASE / "config.env")
     run_date = args.date or utc_today()
-    results = check_domains(load_domains(Path(args.domains)), run_date, save=not args.dry_run)
+    results = check_domains(load_domains(Path(args.domains)), args.date, save=not args.dry_run)
 
     subject, html_body, text_body = build_report(results, run_date)
     REPORTS.mkdir(exist_ok=True)

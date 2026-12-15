@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
             if not lock.acquire(blocking=False):
                 return self._send(409, {"error": "A check is already running."})
             try:
-                results = m.check_domains(m.load_domains(), today)
+                results = m.check_domains(m.load_domains())
             finally:
                 lock.release()
             return self._send(200, {"ok": True, "errors": [r["domain"] for r in results if r.get("error")]})
