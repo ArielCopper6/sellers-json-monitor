@@ -3117,3 +3117,5 @@
 {"date": "2026-12-17", "exchange": "richaudience.com", "since": "2026-12-16", "change": "changed", "seller_id": "aiaVl7qBMT", "name": "OddBytes, Inc.", "seller_domain": "auura.com", "seller_type": "BOTH", "detail": "domain: 'oddbytes.com' → 'auura.com'; seller_type: 'PUBLISHER' → 'BOTH'"}
 {"date": "2026-12-17", "exchange": "ex.co", "since": "2026-12-16", "change": "new", "seller_id": "001Qw00000I3vYuIAJ", "name": "OPS playground", "seller_domain": "opstest.com", "seller_type": "PUBLISHER", "detail": ""}
 {"date": "2026-12-17", "exchange": "ex.co", "since": "2026-12-16", "change": "removed", "seller_id": "exco_6KOWVFY6GAEU9", "name": "-Ex.Co-", "seller_domain": "ex.co", "seller_type": "PUBLISHER", "detail": ""}
+{"date": "2026-12-17", "exchange": "copper6.com", "since": "2026-12-16", "change": "new", "seller_id": "9900561", "name": "PeopleFun, Inc.", "seller_domain": "peoplefun.com", "seller_type": "PUBLISHER", "detail": ""}
+{"date": "2026-12-17", "exchange": "copper6.com", "since": "2026-12-16", "change": "new", "seller_id": "9900562", "name": "WILDLIFE STUDIOS LIMITED", "seller_domain": "wildlifestudios.com", "seller_type": "PUBLISHER", "detail": ""}
