@@ -433,7 +433,7 @@ dialog .row { justify-content: flex-end; gap: 8px; }
     $("generated").textContent = gen ? "Updated " + (isNaN(gen) ? DATA.generated
       : gen.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })) : "";
     $("subtitle").textContent = D.watched.length
-      ? `Watching ${D.watched.length} partner${D.watched.length > 1 ? "s" : ""}` + (canManage ? " · checked automatically every night (UTC)" : "")
+      ? `Watching ${D.watched.length} partner${D.watched.length > 1 ? "s" : ""}` + (canManage ? " · checked automatically at 6:30 and 10:00 (Israel time)" : "")
       : "No partners yet. Add one below.";
     renderAlerts(D); renderTiles(D); renderPartners(D); renderChart(D); renderChanges(D);
   }

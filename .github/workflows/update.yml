@@ -1,9 +1,7 @@
 name: Update dashboard
 
 on:
-  schedule:
-    - cron: "5 0 * * *"   # just after midnight UTC (02:05 Israel time in winter, 03:05 in summer)
-  workflow_dispatch:       # "Run workflow" button = check now
+  workflow_dispatch:       # started by schedule.yml at 06:30 and 10:00 Israel time, or by "Run workflow"
   issues:
     types: [opened]        # "Add partner: x" / "Remove partner: x" requests from the dashboard
 

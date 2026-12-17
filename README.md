@@ -2,7 +2,7 @@
 
 **Dashboard (share this link with your team):** https://arielcopper6.github.io/sellers-json-monitor/
 
-Every night just after midnight UTC (about 02:05 Israel time in winter) GitHub checks
+Twice a day, at 06:30 and 10:00 Israel time (set in `schedule.py`; GitHub can be late), GitHub checks
 `https://<partner>/sellers.json` for every partner in `domains.txt`, compares it with the
 previous check, and records which sellers are **new**, **removed** or **changed**.
 All days are UTC days. The first check of each day files its changes under the day before
