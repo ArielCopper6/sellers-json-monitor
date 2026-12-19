@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "11,31,51 * * * *"   # many attempts, because GitHub's timer is often hours late
   workflow_dispatch:
+    inputs:
+      chained:
+        description: Started by the previous check, to wait for the next one
+        default: ""
 
 permissions:
   actions: write    # to start "Update dashboard"
@@ -13,19 +17,22 @@ permissions:
 jobs:
   start:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 350
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      CHAINED: ${{ inputs.chained }}
     steps:
       - uses: actions/checkout@v7
       - name: Start a check if one is due
         run: |
           OLDER=$(gh run list -w schedule.yml -s in_progress --json databaseId -q "[.[] | select(.databaseId < $GITHUB_RUN_ID)] | length")
-          if [[ "$OLDER" != 0 ]]; then echo "Another attempt is already waiting."; exit 0; fi
+          if [[ "$OLDER" != 0 && -z "$CHAINED" ]]; then echo "Another attempt is already waiting."; exit 0; fi
           gh run list -w update.yml -e workflow_dispatch -L 30 --json createdAt,status,conclusion > "$RUNNER_TEMP/runs.json"
           WAIT=$(python3 schedule.py < "$RUNNER_TEMP/runs.json")
           if [[ "$WAIT" == skip ]]; then echo "Nothing due."; exit 0; fi
           echo "Starting a check in $WAIT seconds."
           sleep "$WAIT"
           gh workflow run update.yml
+          # hand over to a fresh attempt, so the 06:30 check also lines up the 10:00 one
+          gh workflow run schedule.yml -f chained=yes

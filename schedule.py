@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Decides when the automatic checks run: 06:30 and 10:00 Israel time, summer and winter.
 
-GitHub's timer is often late and sometimes skips, so .github/workflows/schedule.yml wakes this
-up many times a day. Each time it either starts a check that is due, waits for one that is
-close, or does nothing. Reads recent "Update dashboard" runs as JSON on stdin and prints the
+GitHub's timer is often late and skips most attempts: in practice it wakes schedule.yml only
+every 3 to 6 hours. So each time it either starts a check that is due, waits up to 5.5 hours
+for the next one (a GitHub job may last 6), or does nothing. Reads recent "Update dashboard" runs as JSON on stdin and prints the
 seconds to wait before starting a check, or "skip".
 """
 import datetime as dt
@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Jerusalem")
 TIMES = [dt.time(6, 30), dt.time(10, 0)]
-MAX_WAIT = 90 * 60   # seconds
+MAX_WAIT = 330 * 60  # seconds
 MAX_TRIES = 3        # failed checks per time slot
 
 
